@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Infrastructure Console</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">CLUSTER_CORE // US-EAST-CLUSTER</div>
+    <div class="status-pill" id="global-status">ALL DATACENTER NODES BALANCED</div>
+</header>
+
+<div class="workspace" id="main-ui">
+    <div class="architecture-grid" id="grid-canvas">
+        <svg class="connections" id="svg-network">
+            <path d="M 100 120 L 400 120 L 700 120" id="p1" />
+            <path d="M 100 320 L 400 320 L 700 320" id="p2" />
+            <path d="M 150 150 L 150 300" id="p3" />
+            <path d="M 450 150 L 450 300" id="p4" />
+            <path d="M 720 150 L 720 300" id="p5" />
+        </svg>
+
+        <div class="node" id="n1">
+            <h4>API Gateway</h4>
+            <div class="metric" id="m1">12ms</div>
+            <div class="status-wrapper"><span class="indicator"></span>ONLINE</div>
+        </div>
+        <div class="node" id="n2">
+            <h4>Auth Service</h4>
+            <div class="metric" id="m2">0 JWT Err</div>
+            <div class="status-wrapper"><span class="indicator"></span>SECURE</div>
+        </div>
+        <div class="node" id="n3">
+            <h4>Redis Cache</h4>
+            <div class="metric" id="m3">99.4% Hit</div>
+            <div class="status-wrapper"><span class="indicator"></span>RAM OK</div>
+        </div>
+        <div class="node" id="n4">
+            <h4>RabbitMQ Queue</h4>
+            <div class="metric" id="m4">0 Ack/s</div>
+            <div class="status-wrapper"><span class="indicator"></span>EMPTY</div>
+        </div>
+        <div class="node" id="n5">
+            <h4>Primary DB</h4>
+            <div class="metric" id="m5">Pool: 24</div>
+            <div class="status-wrapper"><span class="indicator"></span>IDLE</div>
+        </div>
+        <div class="node" id="n6">
+            <h4>Elasticsearch</h4>
+            <div class="metric" id="m6">Shards: 5</div>
+            <div class="status-wrapper"><span class="indicator"></span>HEALTHY</div>
+        </div>
+    </div>
+
+    <div class="ops-panel">
+        <div>
+            <h3 style="margin:0 0 6px 0; font-size:16px; font-weight:600;">Data Center Status</h3>
+            <span style="font-size:12px; color:var(--text-muted);">Real-time Topology Stream</span>
+            <div class="log-box" id="runtime-logs">
+                [SYSTEM] System telemetry hook active.<br>
+                [SYSTEM] Inbound socket tunnels mapped.<br>
+                [SYSTEM] Data center idling safely at low power. Awaiting stress pipeline inputs...<br>
+            </div>
+        </div>
+        <button class="action-btn" id="trigger-btn">Run Microservice Stress Test</button>
+    </div>
+</div>
+
+<div id="reveal-screen">
+    <canvas id="matrix-bg"></canvas>
+
+    <div class="letter-box">
+        <h1 id="header-title" style="display:none;">Happy Brother's Day! ❤️</h1>
+        <button class="decrypt-btn" id="decrypt-trigger">Decrypt Backup Payload</button>
+        
+        <div id="scrolling-text"></div><span class="cursor" id="text-cursor" style="display:none;"></span>
+        <div class="heart-wrapper" id="heart-container" style="display: none;">
+            <span class="heart">♥</span>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
